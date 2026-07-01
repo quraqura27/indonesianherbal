@@ -2,7 +2,7 @@
 import Header from "@/components/Header.astro";
 import ProductVisual from "@/components/ProductVisual.astro";
 import MarketSelector from "@/components/MarketSelector.astro";
-import { business, copy, marketPages, products, whatsappLink, type Lang } from "@/data/site";
+import { business, copy, marketPages, productCopy, products, whatsappLink, type Lang } from "@/data/site";
 
 interface Props {
   lang: Lang;
@@ -11,7 +11,6 @@ interface Props {
 const { lang } = Astro.props;
 const t = copy[lang];
 const visibleMarkets = marketPages.filter((market) => market.lang === lang);
-const isAr = lang === "ar";
 ---
 
 <Header lang={lang} />
@@ -32,22 +31,22 @@ const isAr = lang === "ar";
     </div>
   </section>
 
-  <MarketSelector />
+  <MarketSelector lang={lang} />
 
   <section class="section band" id="products">
     <div class="section-head">
       <p class="section-kicker">{t.products}</p>
-      <h2>Four high-demand SKUs for reseller networks.</h2>
+      <h2>{t.productHeading}</h2>
     </div>
     <div class="product-grid">
       {products.map((product) => (
         <article class="product-card">
           <ProductVisual name={product.name} image={product.image} accent={product.accent} />
           <div class="card-body">
-            <p class="tag">{product.category}</p>
+            <p class="tag">{productCopy[lang][product.slug].category}</p>
             <h3>{product.name}</h3>
-            <p>{product.buyerFit}</p>
-            <a href={`/products/${product.slug}/`}>View wholesale details</a>
+            <p>{productCopy[lang][product.slug].buyerFit}</p>
+            <a href={`/products/${product.slug}/`}>{t.productLink}</a>
           </div>
         </article>
       ))}
@@ -57,13 +56,13 @@ const isAr = lang === "ar";
   <section class="section markets" id="markets">
     <div class="section-head">
       <p class="section-kicker">{t.markets}</p>
-      <h2>{isAr ? "أسواق مصممة للموزعين المحليين." : "Country pages built around real reseller behavior."}</h2>
+      <h2>{t.marketHeading}</h2>
     </div>
     <div class="market-grid">
       {visibleMarkets.map((market) => (
         <a class="market-card" href={`/${market.lang}/${market.slug}/`}>
-          <span>{market.priority}</span>
-          <strong>{market.country}</strong>
+          <span>{market.badge}</span>
+          <strong>{market.label}</strong>
           <p>{market.channel}</p>
         </a>
       ))}
@@ -73,7 +72,7 @@ const isAr = lang === "ar";
   <section class="section terms" id="inquiry">
     <div>
       <p class="section-kicker">{t.terms}</p>
-      <h2>Built for repeat carton buyers, not one-piece retail.</h2>
+      <h2>{t.termsHeading}</h2>
     </div>
     <div class="terms-panel">
       <dl>
@@ -83,7 +82,7 @@ const isAr = lang === "ar";
         <div><dt>Contact</dt><dd>WhatsApp +{business.whatsapp}</dd></div>
       </dl>
       <p class="form-note">{t.formNote}</p>
-      <a class="button button-primary full" href={whatsappLink("Hello, I want to become a distributor. Country: . Products: . Monthly quantity: .")}>Send distributor inquiry</a>
+      <a class="button button-primary full" href={whatsappLink("Hello, I want wholesale pricing. Country: . Products: . Monthly carton quantity: .")}>{t.inquiryButton}</a>
     </div>
   </section>
 </main>

@@ -1,11 +1,12 @@
 ---
-import { business, languages, type Lang, whatsappLink } from "@/data/site";
+import { business, copy, languages, type Lang, whatsappLink } from "@/data/site";
 
 interface Props {
   lang?: Lang;
 }
 
 const { lang = "en" } = Astro.props;
+const t = copy[lang];
 ---
 
 <header class="site-header">
@@ -14,14 +15,14 @@ const { lang = "en" } = Astro.props;
     <span>{business.name}</span>
   </a>
   <nav class="top-nav" aria-label="Primary">
-    <a href={`/${lang}/#products`}>Products</a>
-    <a href={`/${lang}/#markets`}>Markets</a>
-    <a href={`/${lang}/#inquiry`}>Inquiry</a>
+    <a href={`/${lang}/#products`}>{t.navProducts}</a>
+    <a href={`/${lang}/#markets`}>{t.navShipping}</a>
+    <a href={`/${lang}/#inquiry`}>{t.navPrice}</a>
   </nav>
   <div class="language-pills" aria-label="Language selector">
     {Object.entries(languages).map(([code, item]) => (
       <a class={code === lang ? "active" : ""} href={item.path}>{code.toUpperCase()}</a>
     ))}
   </div>
-  <a class="header-cta" href={whatsappLink("Hello, please send wholesale price list and carton terms.")}>WhatsApp</a>
+  <a class="header-cta" href={whatsappLink("Hello, please send wholesale price list and carton terms.")}>{t.headerCta}</a>
 </header>

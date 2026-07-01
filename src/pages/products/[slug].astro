@@ -18,25 +18,25 @@ if (!product) {
 <BaseLayout
   lang="en"
   title={`${product.name} Wholesale Supply From Indonesia`}
-  description={`${product.name} carton supply for distributors, marketplace sellers, and herbal product resellers from Jakarta, Indonesia.`}
+  description={`${product.name} carton supply from Jakarta, Indonesia. Ask for MOQ, carton quantity, and wholesale price by WhatsApp.`}
 >
   <Header lang="en" />
   <main>
     <section class="detail-hero">
       <ProductVisual name={product.name} image={product.image} accent={product.accent} />
       <div>
-        <p class="eyebrow">Wholesale product line</p>
+        <p class="eyebrow">Wholesale carton supply</p>
         <h1>{product.name}</h1>
-        <p>{product.category}. Built for distributor and reseller channels that need repeat stock from Indonesia.</p>
-        <a class="button button-primary" href={whatsappLink(`Hello, I am interested in wholesale supply for ${product.name}. Please send MOQ, carton quantity, and price list.`)}>Ask for {product.name} wholesale price</a>
+        <p>{product.category}. Send your country and target quantity to receive carton pricing from Jakarta.</p>
+        <a class="button button-primary" href={whatsappLink(`Hello, I want wholesale pricing for ${product.name}. Country: . Monthly carton quantity: .`)}>Get {product.name} price list</a>
       </div>
     </section>
 
     <section class="section detail-grid">
       <article>
-        <p class="section-kicker">Best buyer fit</p>
+        <p class="section-kicker">Who orders this</p>
         <h2>{product.buyerFit}</h2>
-        <p>Recommended first offer: mixed-carton or single-SKU carton supply with repeat-order pricing after the first paid shipment.</p>
+        <p>Available for single-product carton orders or mixed product discussions. Minimum order starts from {business.moq}.</p>
       </article>
       <article>
         <p class="section-kicker">Commercial terms</p>

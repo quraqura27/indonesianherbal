@@ -1,7 +1,7 @@
 ---
 import Header from "@/components/Header.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { business, copy, languages, marketPages, products, whatsappLink, type Lang } from "@/data/site";
+import { business, copy, languages, marketPages, productCopy, products, whatsappLink, type Lang } from "@/data/site";
 
 export function getStaticPaths() {
   return marketPages.map((market) => ({
@@ -14,34 +14,44 @@ const { market } = Astro.props;
 const lang = market.lang as Lang;
 const t = copy[lang];
 const dir = languages[lang].dir;
+const pageTitle = {
+  en: `${business.name} For ${market.label} Distributors`,
+  ru: `${market.label}: оптовые поставки из Индонезии`,
+  ar: `${market.label}: توريد منتجات عشبية إندونيسية بالجملة`,
+}[lang];
+const pageDescription = {
+  en: `Wholesale Indonesian herbal product cartons for ${market.label}. Request price list, MOQ, and shipping terms by WhatsApp.`,
+  ru: `Оптовые поставки индонезийских травяных продуктов для ${market.label}. Запросите прайс, MOQ и условия доставки в WhatsApp.`,
+  ar: `توريد منتجات عشبية إندونيسية بالجملة إلى ${market.label}. اطلب قائمة الأسعار والحد الأدنى وشروط الشحن عبر واتساب.`,
+}[lang];
 ---
 
 <BaseLayout
   lang={lang}
-  title={`${business.name} For ${market.country} Distributors`}
-  description={`Wholesale Indonesian herbal product supply for ${market.country} resellers and distributors.`}
+  title={pageTitle}
+  description={pageDescription}
 >
   <Header lang={lang} />
   <main>
     <section class="country-hero" dir={dir}>
-      <p class="eyebrow">{market.priority} market</p>
-      <h1>{market.country}: wholesale supply from Jakarta.</h1>
-      <p>{market.channel}. MOQ starts at {business.moq}, with payment by {business.payment.toLowerCase()}.</p>
-      <a class="button button-primary" href={whatsappLink(`Hello, I am interested in wholesale supply for ${market.country}. Please send products, MOQ, and carton price.`)}>{t.inquiry}</a>
+      <p class="eyebrow">{market.badge}</p>
+      <h1>{market.label}: {t.countryHero}</h1>
+      <p>{market.channel} MOQ starts at {business.moq}; payment is {business.payment.toLowerCase()}.</p>
+      <a class="button button-primary" href={whatsappLink(`Hello, I want wholesale pricing for ${market.country}. Products: . Monthly carton quantity: .`)}>{t.inquiry}</a>
     </section>
 
     <section class="section country-layout">
       <div>
         <p class="section-kicker">{t.products}</p>
-        <h2>Recommended product mix for {market.country}</h2>
-        <p>Start with the strongest demand signals, then expand into the full four-product catalog after repeat orders are confirmed.</p>
+        <h2>{t.countryProductHeading} {market.label}</h2>
+        <p>{t.countryProductLead}</p>
       </div>
       <div class="compact-products">
         {products.map((product) => (
           <a href={`/products/${product.slug}/`}>
             <span style={`background:${product.accent}`}></span>
             <strong>{product.name}</strong>
-            <small>{product.category}</small>
+            <small>{productCopy[lang][product.slug].category}</small>
           </a>
         ))}
       </div>

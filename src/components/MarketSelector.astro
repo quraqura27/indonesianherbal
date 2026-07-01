@@ -1,10 +1,18 @@
 ---
+import { copy, type Lang } from "@/data/site";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = copy[lang];
 ---
 
 <section class="market-selector" data-market-selector aria-label="Market selector">
   <div>
-    <p class="section-kicker">Choose your market</p>
-    <h2>Start with the language your buyers expect.</h2>
+    <p class="section-kicker">{t.selectorKicker}</p>
+    <h2>{t.selectorHeading}</h2>
   </div>
   <div class="selector-grid">
     <a href="/ru/" data-market-choice="ru">
@@ -20,5 +28,5 @@
       <span>Pakistan, Bangladesh, Philippines, India, other markets</span>
     </a>
   </div>
-  <button type="button" class="selector-dismiss" data-dismiss-selector>Keep browsing</button>
+  <button type="button" class="selector-dismiss" data-dismiss-selector>{t.selectorContinue}</button>
 </section>
