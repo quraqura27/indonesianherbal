@@ -1,0 +1,20 @@
+---
+interface Props {
+  name: string;
+  image?: string;
+  accent: string;
+}
+
+const { name, image, accent } = Astro.props;
+---
+
+<figure class="product-visual" style={`--accent:${accent}`}>
+  {image ? (
+    <img src={image} alt={`${name} product packaging placeholder`} loading="lazy" />
+  ) : (
+    <div class="packshot" aria-label={`${name} package placeholder`} role="img">
+      <span>{name}</span>
+      <small>Owned product photo needed</small>
+    </div>
+  )}
+</figure>

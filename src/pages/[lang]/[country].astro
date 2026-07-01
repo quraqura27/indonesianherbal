@@ -1,0 +1,50 @@
+---
+import Header from "@/components/Header.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { business, copy, languages, marketPages, products, whatsappLink, type Lang } from "@/data/site";
+
+export function getStaticPaths() {
+  return marketPages.map((market) => ({
+    params: { lang: market.lang, country: market.slug },
+    props: { market },
+  }));
+}
+
+const { market } = Astro.props;
+const lang = market.lang as Lang;
+const t = copy[lang];
+const dir = languages[lang].dir;
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${business.name} For ${market.country} Distributors`}
+  description={`Wholesale Indonesian herbal product supply for ${market.country} resellers and distributors.`}
+>
+  <Header lang={lang} />
+  <main>
+    <section class="country-hero" dir={dir}>
+      <p class="eyebrow">{market.priority} market</p>
+      <h1>{market.country}: wholesale supply from Jakarta.</h1>
+      <p>{market.channel}. MOQ starts at {business.moq}, with payment by {business.payment.toLowerCase()}.</p>
+      <a class="button button-primary" href={whatsappLink(`Hello, I am interested in wholesale supply for ${market.country}. Please send products, MOQ, and carton price.`)}>{t.inquiry}</a>
+    </section>
+
+    <section class="section country-layout">
+      <div>
+        <p class="section-kicker">{t.products}</p>
+        <h2>Recommended product mix for {market.country}</h2>
+        <p>Start with the strongest demand signals, then expand into the full four-product catalog after repeat orders are confirmed.</p>
+      </div>
+      <div class="compact-products">
+        {products.map((product) => (
+          <a href={`/products/${product.slug}/`}>
+            <span style={`background:${product.accent}`}></span>
+            <strong>{product.name}</strong>
+            <small>{product.category}</small>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+</BaseLayout>

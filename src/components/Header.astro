@@ -1,0 +1,27 @@
+---
+import { business, languages, type Lang, whatsappLink } from "@/data/site";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "en" } = Astro.props;
+---
+
+<header class="site-header">
+  <a class="brand" href={`/${lang}/`} aria-label={business.name}>
+    <span class="brand-mark">IH</span>
+    <span>{business.name}</span>
+  </a>
+  <nav class="top-nav" aria-label="Primary">
+    <a href={`/${lang}/#products`}>Products</a>
+    <a href={`/${lang}/#markets`}>Markets</a>
+    <a href={`/${lang}/#inquiry`}>Inquiry</a>
+  </nav>
+  <div class="language-pills" aria-label="Language selector">
+    {Object.entries(languages).map(([code, item]) => (
+      <a class={code === lang ? "active" : ""} href={item.path}>{code.toUpperCase()}</a>
+    ))}
+  </div>
+  <a class="header-cta" href={whatsappLink("Hello, please send wholesale price list and carton terms.")}>WhatsApp</a>
+</header>

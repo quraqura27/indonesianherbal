@@ -1,0 +1,52 @@
+---
+import Header from "@/components/Header.astro";
+import ProductVisual from "@/components/ProductVisual.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { business, productBySlug, products, whatsappLink } from "@/data/site";
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug } }));
+}
+
+const product = productBySlug(Astro.params.slug || "");
+
+if (!product) {
+  return Astro.redirect("/en/");
+}
+---
+
+<BaseLayout
+  lang="en"
+  title={`${product.name} Wholesale Supply From Indonesia`}
+  description={`${product.name} carton supply for distributors, marketplace sellers, and herbal product resellers from Jakarta, Indonesia.`}
+>
+  <Header lang="en" />
+  <main>
+    <section class="detail-hero">
+      <ProductVisual name={product.name} image={product.image} accent={product.accent} />
+      <div>
+        <p class="eyebrow">Wholesale product line</p>
+        <h1>{product.name}</h1>
+        <p>{product.category}. Built for distributor and reseller channels that need repeat stock from Indonesia.</p>
+        <a class="button button-primary" href={whatsappLink(`Hello, I am interested in wholesale supply for ${product.name}. Please send MOQ, carton quantity, and price list.`)}>Ask for {product.name} wholesale price</a>
+      </div>
+    </section>
+
+    <section class="section detail-grid">
+      <article>
+        <p class="section-kicker">Best buyer fit</p>
+        <h2>{product.buyerFit}</h2>
+        <p>Recommended first offer: mixed-carton or single-SKU carton supply with repeat-order pricing after the first paid shipment.</p>
+      </article>
+      <article>
+        <p class="section-kicker">Commercial terms</p>
+        <dl>
+          <div><dt>MOQ</dt><dd>{business.moq}</dd></div>
+          <div><dt>Payment</dt><dd>{business.payment}</dd></div>
+          <div><dt>Origin</dt><dd>{business.city}, {business.country}</dd></div>
+          <div><dt>Image note</dt><dd>{product.imageSource}</dd></div>
+        </dl>
+      </article>
+    </section>
+  </main>
+</BaseLayout>

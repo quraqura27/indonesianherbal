@@ -1,0 +1,51 @@
+---
+import "../styles/global.css";
+import { business, languages, type Lang } from "@/data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: Lang;
+}
+
+const { title, description, lang = "en" } = Astro.props;
+const dir = languages[lang]?.dir ?? "ltr";
+---
+
+<!doctype html>
+<html lang={lang} dir={dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#18251e" />
+    <title>{title}</title>
+    <link rel="canonical" href={new URL(Astro.url.pathname, business.cloudflareUrl)} />
+    <link rel="alternate" hreflang="en" href={`${business.cloudflareUrl}/en/`} />
+    <link rel="alternate" hreflang="ru" href={`${business.cloudflareUrl}/ru/`} />
+    <link rel="alternate" hreflang="ar" href={`${business.cloudflareUrl}/ar/`} />
+    <link rel="alternate" hreflang="x-default" href={`${business.cloudflareUrl}/`} />
+    <script is:inline type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Indonesian-Chinese Herbal Supplier",
+        "url": "https://indonesianherbal.pages.dev",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Jakarta",
+          "addressCountry": "ID"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+6285776771577"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <slot />
+    <script is:inline src="/site.js" defer></script>
+  </body>
+</html>
