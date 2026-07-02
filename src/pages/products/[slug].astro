@@ -2,7 +2,7 @@
 import Header from "@/components/Header.astro";
 import ProductVisual from "@/components/ProductVisual.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { business, productBySlug, products, whatsappLink } from "@/data/site";
+import { business, businessTerms, marketPages, productBySlug, productCopy, products, whatsappLink } from "@/data/site";
 
 export function getStaticPaths() {
   return products.map((product) => ({ params: { slug: product.slug } }));
@@ -13,21 +13,65 @@ const product = productBySlug(Astro.params.slug || "");
 if (!product) {
   return Astro.redirect("/en/");
 }
+
+const terms = businessTerms.en;
+const productPath = `/products/${product.slug}/`;
+const productUrl = new URL(productPath, business.cloudflareUrl).toString();
+const productSchema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: product.name,
+  description: product.seoDescription,
+  category: product.category,
+  image: product.image ? [product.image] : undefined,
+  url: productUrl,
+  brand: {
+    "@type": "Brand",
+    name: product.name,
+  },
+  additionalProperty: [
+    {
+      "@type": "PropertyValue",
+      name: terms.moqLabel,
+      value: terms.moqValue,
+    },
+    {
+      "@type": "PropertyValue",
+      name: terms.originLabel,
+      value: terms.originValue,
+    },
+  ],
+};
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: product.faq.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
 ---
 
 <BaseLayout
   lang="en"
-  title={`${product.name} Wholesale Supply From Indonesia`}
-  description={`${product.name} carton supply from Jakarta, Indonesia. Ask for MOQ, carton quantity, and wholesale price by WhatsApp.`}
+  title={product.seoTitle}
+  description={product.seoDescription}
+  canonicalPath={productPath}
+  ogImage={product.image || undefined}
+  schemas={[productSchema, faqSchema]}
 >
   <Header lang="en" />
   <main>
     <section class="detail-hero">
-      <ProductVisual name={product.name} image={product.image} accent={product.accent} />
+      <ProductVisual name={product.name} image={product.image} accent={product.accent} alt={product.imageAlt} />
       <div>
         <p class="eyebrow">Wholesale carton supply</p>
         <h1>{product.name}</h1>
-        <p>{product.category}. Send your country and target quantity to receive carton pricing from Jakarta.</p>
+        <p>{product.summary}</p>
         <a class="button button-primary" href={whatsappLink(`Hello, I want wholesale pricing for ${product.name}. Country: . Monthly carton quantity: .`)}>Get {product.name} price list</a>
       </div>
     </section>
@@ -36,17 +80,65 @@ if (!product) {
       <article>
         <p class="section-kicker">Who orders this</p>
         <h2>{product.buyerFit}</h2>
-        <p>Available for single-product carton orders or mixed product discussions. Minimum order starts from {business.moq}.</p>
+        <p>{product.orderDetails}</p>
+        <p>{product.safeNote}</p>
       </article>
       <article>
         <p class="section-kicker">Commercial terms</p>
         <dl>
-          <div><dt>MOQ</dt><dd>{business.moq}</dd></div>
-          <div><dt>Payment</dt><dd>{business.payment}</dd></div>
-          <div><dt>Origin</dt><dd>{business.city}, {business.country}</dd></div>
-          <div><dt>Image note</dt><dd>{product.imageSource}</dd></div>
+          <div><dt>{terms.moqLabel}</dt><dd>{terms.moqValue}</dd></div>
+          <div><dt>{terms.paymentLabel}</dt><dd>{terms.paymentValue}</dd></div>
+          <div><dt>{terms.originLabel}</dt><dd>{terms.originValue}</dd></div>
+          <div><dt>{terms.imageNoteLabel}</dt><dd>{product.imageSource}. {terms.imageNoteValue}</dd></div>
         </dl>
       </article>
+    </section>
+
+    <section class="section seo-panels">
+      <article class="terms-panel">
+        <p class="section-kicker">Order flow</p>
+        <h2>Send product, country, and carton volume.</h2>
+        <p>{product.orderDetails}</p>
+        <p>Minimum order starts from {terms.moqValue}. Payment terms are discussed before shipment from {terms.originValue}.</p>
+        <a class="button button-primary full" href={whatsappLink(`Hello, I want wholesale pricing for ${product.name}. Country: . City: . Monthly carton quantity: .`)}>Request {product.name} wholesale terms</a>
+      </article>
+      <article class="terms-panel">
+        <p class="section-kicker">Wholesale focus</p>
+        <h2>Built for repeat-stock buyers.</h2>
+        <p>{product.summary}</p>
+        <p>{product.safeNote}</p>
+      </article>
+    </section>
+
+    <section class="section destinations">
+      <div class="section-head">
+        <p class="section-kicker">Destination inquiries</p>
+        <h2>Markets currently mapped for carton discussions.</h2>
+      </div>
+      <div class="market-grid destination-grid">
+        {marketPages.map((market) => (
+          <a class="market-card" href={`/${market.lang}/${market.slug}/`}>
+            <span>{market.badge}</span>
+            <strong>{market.label}</strong>
+            <p>{productCopy[market.lang][product.slug].category}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="section faq-section">
+      <div class="section-head">
+        <p class="section-kicker">FAQ</p>
+        <h2>{product.name} wholesale questions.</h2>
+      </div>
+      <div class="faq-list">
+        {product.faq.map((item) => (
+          <article>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </article>
+        ))}
+      </div>
     </section>
   </main>
 </BaseLayout>

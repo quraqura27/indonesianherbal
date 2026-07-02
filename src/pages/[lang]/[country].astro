@@ -1,7 +1,7 @@
 ---
 import Header from "@/components/Header.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { business, copy, languages, marketPages, productCopy, products, whatsappLink, type Lang } from "@/data/site";
+import { business, businessTerms, copy, languages, marketPages, productCopy, products, whatsappLink, type Lang } from "@/data/site";
 
 export function getStaticPaths() {
   return marketPages.map((market) => ({
@@ -13,6 +13,7 @@ export function getStaticPaths() {
 const { market } = Astro.props;
 const lang = market.lang as Lang;
 const t = copy[lang];
+const terms = businessTerms[lang];
 const dir = languages[lang].dir;
 const pageTitle = {
   en: `${business.name} For ${market.label} Distributors`,
@@ -21,23 +22,38 @@ const pageTitle = {
 }[lang];
 const pageDescription = {
   en: `Wholesale Indonesian herbal product cartons for ${market.label}. Request price list, MOQ, and shipping terms by WhatsApp.`,
-  ru: `Оптовые поставки индонезийских травяных продуктов для ${market.label}. Запросите прайс, MOQ и условия доставки в WhatsApp.`,
+  ru: `Оптовые поставки индонезийских травяных продуктов для ${market.label}. Запросите прайс, минимальный заказ и условия доставки в WhatsApp.`,
   ar: `توريد منتجات عشبية إندونيسية بالجملة إلى ${market.label}. اطلب قائمة الأسعار والحد الأدنى وشروط الشحن عبر واتساب.`,
 }[lang];
+const marketPath = `/${lang}/${market.slug}/`;
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: market.faq.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
 ---
 
 <BaseLayout
   lang={lang}
   title={pageTitle}
   description={pageDescription}
+  canonicalPath={marketPath}
+  schemas={[faqSchema]}
 >
   <Header lang={lang} />
   <main>
     <section class="country-hero" dir={dir}>
       <p class="eyebrow">{market.badge}</p>
       <h1>{market.label}: {t.countryHero}</h1>
-      <p>{market.channel} MOQ starts at {business.moq}; payment is {business.payment.toLowerCase()}.</p>
-      <a class="button button-primary" href={whatsappLink(`Hello, I want wholesale pricing for ${market.country}. Products: . Monthly carton quantity: .`)}>{t.inquiry}</a>
+      <p>{market.heroLead}</p>
+      <a class="button button-primary" href={whatsappLink(market.whatsappMessage)}>{t.inquiry}</a>
     </section>
 
     <section class="section country-layout">
@@ -45,6 +61,7 @@ const pageDescription = {
         <p class="section-kicker">{t.products}</p>
         <h2>{t.countryProductHeading} {market.label}</h2>
         <p>{t.countryProductLead}</p>
+        <p>{market.orderFlow}</p>
       </div>
       <div class="compact-products">
         {products.map((product) => (
@@ -53,6 +70,41 @@ const pageDescription = {
             <strong>{product.name}</strong>
             <small>{productCopy[lang][product.slug].category}</small>
           </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="section seo-panels">
+      <article class="terms-panel">
+        <p class="section-kicker">{t.terms}</p>
+        <h2>{t.countryTermsHeading}</h2>
+        <dl>
+          <div><dt>{terms.originLabel}</dt><dd>{terms.originValue}</dd></div>
+          <div><dt>{terms.moqLabel}</dt><dd>{terms.moqValue}</dd></div>
+          <div><dt>{terms.paymentLabel}</dt><dd>{terms.paymentValue}</dd></div>
+          <div><dt>{terms.contactLabel}</dt><dd>WhatsApp +{business.whatsapp}</dd></div>
+        </dl>
+      </article>
+      <article class="terms-panel">
+        <p class="section-kicker">{market.badge}</p>
+        <h2>{t.countryOrderHeading}</h2>
+        <p>{market.channel}</p>
+        <p>{market.orderFlow}</p>
+        <a class="button button-primary full" href={whatsappLink(market.whatsappMessage)}>{t.inquiryButton}</a>
+      </article>
+    </section>
+
+    <section class="section faq-section">
+      <div class="section-head">
+        <p class="section-kicker">{t.terms}</p>
+        <h2>{t.faqHeading}</h2>
+      </div>
+      <div class="faq-list">
+        {market.faq.map((item) => (
+          <article>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </article>
         ))}
       </div>
     </section>

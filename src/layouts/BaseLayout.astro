@@ -2,14 +2,58 @@
 import "../styles/global.css";
 import { business, languages, type Lang } from "@/data/site";
 
+type AlternateLink = {
+  lang: string;
+  href: string;
+};
+
+type SchemaBlock = Record<string, unknown>;
+
 interface Props {
   title: string;
   description: string;
   lang?: Lang;
+  canonicalPath?: string;
+  alternates?: AlternateLink[];
+  ogImage?: string;
+  schemas?: SchemaBlock[];
 }
 
-const { title, description, lang = "en" } = Astro.props;
+const {
+  title,
+  description,
+  lang = "en",
+  canonicalPath,
+  alternates = [],
+  ogImage,
+  schemas = [],
+} = Astro.props;
 const dir = languages[lang]?.dir ?? "ltr";
+const absoluteUrl = (path: string) => new URL(path, business.cloudflareUrl).toString();
+const canonicalUrl = absoluteUrl(canonicalPath ?? Astro.url.pathname);
+const alternateLinks = alternates.map((item) => ({ ...item, href: absoluteUrl(item.href) }));
+const ogLocale = {
+  en: "en_US",
+  ru: "ru_RU",
+  ar: "ar",
+}[lang];
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: business.name,
+  url: business.cloudflareUrl,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: business.city,
+    addressCountry: "ID",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    telephone: `+${business.whatsapp}`,
+  },
+};
+const schemaBlocks = [organizationSchema, ...schemas];
 ---
 
 <!doctype html>
@@ -20,29 +64,20 @@ const dir = languages[lang]?.dir ?? "ltr";
     <meta name="description" content={description} />
     <meta name="theme-color" content="#18251e" />
     <title>{title}</title>
-    <link rel="canonical" href={new URL(Astro.url.pathname, business.cloudflareUrl)} />
-    <link rel="alternate" hreflang="en" href={`${business.cloudflareUrl}/en/`} />
-    <link rel="alternate" hreflang="ru" href={`${business.cloudflareUrl}/ru/`} />
-    <link rel="alternate" hreflang="ar" href={`${business.cloudflareUrl}/ar/`} />
-    <link rel="alternate" hreflang="x-default" href={`${business.cloudflareUrl}/`} />
-    <script is:inline type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Indonesian-Chinese Herbal Supplier",
-        "url": "https://indonesianherbal.pages.dev",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Jakarta",
-          "addressCountry": "ID"
-        },
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "contactType": "sales",
-          "telephone": "+6285776771577"
-        }
-      }
-    </script>
+    <link rel="canonical" href={canonicalUrl} />
+    {alternateLinks.map((item) => <link rel="alternate" hreflang={item.lang} href={item.href} />)}
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:locale" content={ogLocale} />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {ogImage && <meta name="twitter:image" content={ogImage} />}
+    {schemaBlocks.map((schema) => <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />)}
   </head>
   <body>
     <slot />

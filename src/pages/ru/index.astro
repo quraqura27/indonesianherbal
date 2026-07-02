@@ -1,12 +1,15 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import HomePage from "@/components/HomePage.astro";
+import { homeAlternates } from "@/data/site";
 ---
 
 <BaseLayout
   lang="ru"
   title="Оптовый поставщик индонезийских травяных продуктов"
   description="Оптовые поставки Montalin, Samyun Wan, Tawon Liar и Ginseng Kianpi Pil из Джакарты для рынков СНГ."
+  canonicalPath="/ru/"
+  alternates={homeAlternates}
 >
   <HomePage lang="ru" />
 </BaseLayout>

@@ -3,14 +3,15 @@ interface Props {
   name: string;
   image?: string;
   accent: string;
+  alt?: string;
 }
 
-const { name, image, accent } = Astro.props;
+const { name, image, accent, alt } = Astro.props;
 ---
 
 <figure class="product-visual" style={`--accent:${accent}`}>
   {image ? (
-    <img src={image} alt={`${name} product packaging placeholder`} loading="lazy" />
+    <img src={image} alt={alt ?? `${name} product packaging reference`} loading="lazy" />
   ) : (
     <div class="packshot" aria-label={`${name} package placeholder`} role="img">
       <span>{name}</span>

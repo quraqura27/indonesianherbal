@@ -415,7 +415,9 @@ h3 {
 .market-card p,
 .terms p,
 .detail-grid p,
-.country-layout p {
+.country-layout p,
+.seo-panels p,
+.faq-list p {
   color: var(--muted);
   line-height: 1.55;
 }
@@ -500,6 +502,54 @@ dd {
   padding: 24px;
 }
 
+.seo-panels {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  padding-top: 0;
+}
+
+.seo-panels .terms-panel {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.seo-panels h2 {
+  font-size: clamp(28px, 4vw, 42px);
+}
+
+.destinations {
+  padding-top: 0;
+}
+
+.destination-grid .market-card {
+  min-height: 150px;
+}
+
+.faq-section {
+  padding-top: 0;
+}
+
+.faq-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.faq-list article {
+  min-height: 180px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.faq-list h3 {
+  font-size: 21px;
+  line-height: 1.12;
+}
+
 .compact-products {
   display: grid;
   gap: 12px;
@@ -554,13 +604,15 @@ dd {
   .terms,
   .detail-hero,
   .detail-grid,
-  .country-layout {
+  .country-layout,
+  .seo-panels {
     grid-template-columns: 1fr;
   }
 
   .selector-grid,
   .product-grid,
-  .market-grid {
+  .market-grid,
+  .faq-list {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -598,7 +650,8 @@ dd {
 
   .selector-grid,
   .product-grid,
-  .market-grid {
+  .market-grid,
+  .faq-list {
     grid-template-columns: 1fr;
   }
 
