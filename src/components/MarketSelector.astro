@@ -9,24 +9,27 @@ const { lang } = Astro.props;
 const t = copy[lang];
 ---
 
-<section class="market-selector" data-market-selector aria-label="Market selector">
-  <div>
-    <p class="section-kicker">{t.selectorKicker}</p>
-    <h2>{t.selectorHeading}</h2>
+<section class="market-selector" data-market-selector role="dialog" aria-modal="true" aria-labelledby={`market-selector-title-${lang}`} aria-describedby={`market-selector-lead-${lang}`}>
+  <div class="selector-panel">
+    <div class="selector-copy">
+      <p class="section-kicker">{t.selectorKicker}</p>
+      <h2 id={`market-selector-title-${lang}`}>{t.selectorHeading}</h2>
+      <p id={`market-selector-lead-${lang}`} class="selector-lead">{t.selectorLead}</p>
+    </div>
+    <div class="selector-grid" role="radiogroup" aria-label={t.selectorKicker}>
+      <a href="/ru/" data-market-choice="ru" aria-pressed="false">
+        <strong>Русский / CIS</strong>
+        <span>Kazakhstan, Russia, Kyrgyzstan, Uzbekistan, Ukraine</span>
+      </a>
+      <a href="/ar/" data-market-choice="ar" aria-pressed="false">
+        <strong>العربية / Middle East</strong>
+        <span>UAE, Saudi Arabia, Kuwait, Qatar, Oman, Bahrain</span>
+      </a>
+      <a href="/en/" data-market-choice="en" aria-pressed="false">
+        <strong>English / Global</strong>
+        <span>Pakistan, Bangladesh, Philippines, India, other markets</span>
+      </a>
+    </div>
+    <button type="button" class="selector-dismiss" data-dismiss-selector disabled aria-disabled="true">{t.selectorContinue}</button>
   </div>
-  <div class="selector-grid">
-    <a href="/ru/" data-market-choice="ru">
-      <strong>Русский / CIS</strong>
-      <span>Kazakhstan, Russia, Kyrgyzstan, Uzbekistan, Ukraine</span>
-    </a>
-    <a href="/ar/" data-market-choice="ar">
-      <strong>العربية / Middle East</strong>
-      <span>UAE, Saudi Arabia, Kuwait, Qatar, Oman, Bahrain</span>
-    </a>
-    <a href="/en/" data-market-choice="en">
-      <strong>English / Global</strong>
-      <span>Pakistan, Bangladesh, Philippines, India, other markets</span>
-    </a>
-  </div>
-  <button type="button" class="selector-dismiss" data-dismiss-selector>{t.selectorContinue}</button>
 </section>
