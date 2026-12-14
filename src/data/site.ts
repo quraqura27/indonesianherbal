@@ -67,6 +67,26 @@ export const businessTerms = {
   },
 } satisfies Record<Lang, Record<string, string>>;
 
+const royalKingHoney = {
+  slug: "royal-king-honey",
+  name: "Royal King Honey by Bio Herbs",
+  category: "Honey",
+  seoTitle: "Royal King Honey by Bio Herbs | Wholesale Inquiries",
+  seoDescription: "Request wholesale pricing and carton details for Royal King Honey by Bio Herbs, manufactured by DRS Secret Manufacturing Sdn Bhd.",
+  summary: "Manufactured by DRS Secret Manufacturing Sdn Bhd.",
+  buyerFit: "For retailers and distributors ordering by carton.",
+  orderDetails: "Send your destination city, country and estimated carton quantity for a quote.",
+  safeNote: "Confirm the pack size and units per carton before ordering.",
+  accent: "#a66a13",
+  image: "/royal-king-honey.webp",
+  imageAlt: "Royal King Honey by Bio Herbs – Dr’s Secret",
+  imageSource: "Samamarche",
+  faq: [{
+    question: "Who manufactures Royal King Honey by Bio Herbs?",
+    answer: "DRS Secret Manufacturing Sdn Bhd.",
+  }],
+};
+
 export const products = [
   {
     slug: "montalin",
@@ -136,7 +156,7 @@ export const products = [
     orderDetails: "Send your destination, expected carton volume, and whether Tawon Liar will ship alone or as part of a mixed order.",
     safeNote: "This is a wholesale supply page. Product use, regulatory checks, and retail claims remain the buyer's responsibility.",
     accent: "#b56d17",
-    image: "",
+    image: "/royal-king-honey.webp",
     imageSource: "Needs owned product photo",
     imageAlt: "Tawon Liar wholesale carton product photo needed",
     buyerFit: "For Indonesian herbal resellers and specialty shops that already sell jamu products.",
@@ -184,6 +204,7 @@ export const products = [
       },
     ] satisfies FaqItem[],
   },
+  royalKingHoney,
 ];
 
 export const marketPages = [
@@ -440,6 +461,7 @@ export const productCopy: Record<Lang, Record<string, { category: string; buyerF
       safeNote: "Supply information only; buyer handles retail compliance and claims.",
       faq: products[2].faq,
     },
+    "royal-king-honey": royalKingHoney,
     "ginseng-kianpi-pil": {
       category: "Ginseng Kianpi Pil wholesale cartons",
       buyerFit: "For supplement stores, marketplace sellers, and buyers ordering by carton.",
@@ -482,6 +504,14 @@ export const productCopy: Record<Lang, Record<string, { category: string; buyerF
         { question: "Доступен ли Tawon Liar коробками?", answer: "Да, можно запросить наличие и условия поставки из Джакарты." },
         { question: "Почему нет фото товара?", answer: "Для этого товара нужно добавить собственное фото, поэтому сайт не выдает стороннее изображение за официальное." },
       ],
+    },
+    "royal-king-honey": {
+      category: "Мёд",
+      buyerFit: "Для магазинов и дистрибьюторов, закупающих товар коробками.",
+      summary: "Производитель — DRS Secret Manufacturing Sdn Bhd.",
+      orderDetails: "Укажите город, страну и количество коробок.",
+      safeNote: "Уточните фасовку и количество упаковок в коробке.",
+      faq: [{ question: "Кто производит Royal King Honey?", answer: "DRS Secret Manufacturing Sdn Bhd." }],
     },
     "ginseng-kianpi-pil": {
       category: "Ginseng Kianpi Pil оптом коробками",
@@ -528,6 +558,14 @@ export const productCopy: Record<Lang, Record<string, { category: string; buyerF
         { question: "هل Tawon Liar متاح بالكرتون؟", answer: "نعم، يمكن طلب مناقشة التوفر والشروط من جاكرتا." },
         { question: "لماذا لا توجد صورة منتج؟", answer: "يحتاج المنتج إلى صورة مملوكة، لذلك لا يعرض الموقع صورة طرف ثالث كصورة رسمية." },
       ],
+    },
+    "royal-king-honey": {
+      category: "عسل",
+      buyerFit: "للمتاجر والموزعين الذين يشترون بالكرتون.",
+      summary: "من إنتاج DRS Secret Manufacturing Sdn Bhd.",
+      orderDetails: "أرسل المدينة والدولة وعدد الكراتين المطلوب.",
+      safeNote: "تأكد من حجم العبوة وعدد العبوات في الكرتون.",
+      faq: [{ question: "من يصنع Royal King Honey؟", answer: "DRS Secret Manufacturing Sdn Bhd." }],
     },
     "ginseng-kianpi-pil": {
       category: "Ginseng Kianpi Pil بالجملة بالكرتون",

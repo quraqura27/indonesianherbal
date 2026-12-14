@@ -23,7 +23,7 @@ const productSchema = {
   name: product.name,
   description: product.seoDescription,
   category: product.category,
-  image: product.image ? [product.image] : undefined,
+  image: product.image ? [new URL(product.image, productUrl).href] : undefined,
   url: productUrl,
   brand: {
     "@type": "Brand",
@@ -61,7 +61,7 @@ const faqSchema = {
   title={product.seoTitle}
   description={product.seoDescription}
   canonicalPath={productPath}
-  ogImage={product.image || undefined}
+  ogImage={productSchema.image?.[0]}
   schemas={[productSchema, faqSchema]}
 >
   <Header lang="en" />
