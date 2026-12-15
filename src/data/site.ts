@@ -156,9 +156,9 @@ export const products = [
     orderDetails: "Send your destination, expected carton volume, and whether Tawon Liar will ship alone or as part of a mixed order.",
     safeNote: "This is a wholesale supply page. Product use, regulatory checks, and retail claims remain the buyer's responsibility.",
     accent: "#b56d17",
-    image: "/royal-king-honey.webp",
-    imageSource: "Needs owned product photo",
-    imageAlt: "Tawon Liar wholesale carton product photo needed",
+    image: "/tawon-liar.webp",
+    imageSource: "Ubuy",
+    imageAlt: "Tawon Liar capsules in a yellow box with a wasp illustration",
     buyerFit: "For Indonesian herbal resellers and specialty shops that already sell jamu products.",
     faq: [
       {
